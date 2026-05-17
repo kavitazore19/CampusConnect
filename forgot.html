@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Forgot Password</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: linear-gradient(135deg, #fbc5ff, #d1bce6);
+}
+
+/* Card */
+.container{
+    width:360px;
+    background:#ffffff;
+    padding:35px 30px;
+    border-radius:18px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.15);
+    animation:fadeIn 0.6s ease-in-out;
+}
+
+.container h2{
+    text-align:center;
+    margin-bottom:20px;
+    font-weight:600;
+    color:#333;
+}
+
+label{
+    font-size:14px;
+    font-weight:500;
+    color:#444;
+    margin-bottom:5px;
+    display:block;
+}
+
+input{
+    width:100%;
+    padding:12px 14px;
+    margin-bottom:18px;
+    border-radius:10px;
+    border:1px solid #ddd;
+    outline:none;
+    font-size:14px;
+    background:#f9f9ff;
+}
+
+input:focus{
+    border-color:#667eea;
+    box-shadow:0 0 0 3px rgba(102,126,234,0.15);
+    background:#fff;
+}
+
+/* Toggle */
+.password-box{
+    position:relative;
+}
+
+.toggle{
+    position:absolute;
+    right:14px;
+    top:13px;
+    font-size:12px;
+    color:#667eea;
+    cursor:pointer;
+    font-weight:500;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color:white;
+    font-size:15px;
+    font-weight:500;
+    cursor:pointer;
+}
+
+button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(102,126,234,0.4);
+}
+
+/* Login link */
+.login-link{
+    display:none;
+    margin-top:18px;
+    padding:10px;
+    background:#f3f6ff;
+    border-radius:10px;
+    text-align:center;
+    font-size:13px;
+}
+
+.login-link a{
+    display:inline-block;
+    margin-top:6px;
+    text-decoration:none;
+    color:#f0b6f7;
+    font-weight:500;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Forgot Password</h2>
+
+    <form onsubmit="return changePassword()">
+
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+
+        <label>New Password</label>
+        <div class="password-box">
+            <input type="password" id="password" placeholder="Enter new password" required>
+            <span class="toggle" onclick="togglePassword('password', this)">Show</span>
+        </div>
+
+        <label>Confirm Password</label>
+        <div class="password-box">
+            <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+            <span class="toggle" onclick="togglePassword('confirmPassword', this)">Show</span>
+        </div>
+
+        <button type="submit">Change Password</button>
+
+        <div class="login-link" id="loginLink">
+            <p>Password changed successfully ✅</p>
+            <a href="login.html">Go to Login</a>
+        </div>
+
+    </form>
+</div>
+
+<script>
+function togglePassword(id, el){
+    const input = document.getElementById(id);
+    if(input.type === "password"){
+        input.type = "text";
+        el.innerText = "Hide";
+    } else {
+        input.type = "password";
+        el.innerText = "Show";
+    }
+}
+
+function changePassword(){
+    const pass = document.getElementById("password").value;
+    const confirm = document.getElementById("confirmPassword").value;
+
+    const pattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+
+    if(!pattern.test(pass)){
+        alert("Password must contain uppercase, lowercase, number, special character & 8+ length");
+        return false;
+    }
+
+    if(pass !== confirm){
+        alert("Passwords do not match ❌");
+        return false;
+    }
+
+    document.getElementById("loginLink").style.display = "block";
+    return false;
+}
+</script>
+
+</body>
+</html>

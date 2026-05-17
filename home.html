@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Campus Connect - Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Topbar and Grid Styles */
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+        body { background:#f4f6f9; }
+        .topbar { background:#fff; padding:10px 60px; display:flex; justify-content:space-between; align-items:center; box-shadow:0 2px 10px rgba(0,0,0,0.05); position:sticky; top:0; z-index:1000; }
+        .home-link { text-decoration:none; color:#1e3c72; font-weight:600; font-size:18px; cursor: pointer; }
+        .user-section { background:#e8f0ff; padding:8px 15px; border-radius:8px; font-size:14px; color:#2962ff; font-weight:500; }
+        .main-content { padding:40px; }
+        .header { margin-bottom:30px; text-align:center; }
+        .grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:25px; max-width: 900px; margin:0 auto; }
+        .card { background:#fff; padding:30px; border-radius:15px; box-shadow:0 8px 20px rgba(0,0,0,0.06); cursor:pointer; transition:0.3s; }
+        .card:hover { transform:translateY(-8px); box-shadow:0 12px 25px rgba(0,0,0,0.1); }
+        .tag { display:inline-block; padding:4px 12px; font-size:12px; border-radius:20px; margin-bottom:15px; font-weight:600; }
+        .event-t { background:#e8f0ff; color:#2962ff; }
+        .notice-t { background:#e7f7ee; color:#2e7d32; }
+        .complaint-t { background:#fff1e6; color:#e65100; }
+        .emergency-t { background:#ffeaea; color:#c62828; }
+        h3 { margin-bottom:10px; }
+        p { font-size:14px; color:#666; line-height:1.5; }
+    </style>
+</head>
+<body>
+    <nav class="topbar">
+        <div class="home-link" onclick="window.location.href='home.html'">🏠 Home</div>
+        <div class="user-section">Hi, Kavita</div>
+    </nav>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>Campus Updates</h1>
+            <p>Select a category to post a new update</p>
+        </div>
+
+        <div class="grid">
+            <!-- ✅ Updated Here: event.html → fest.html -->
+            <div class="card" onclick="window.location.href='fest.html'">
+                <span class="tag event-t">Event</span>
+                <h3>Tech Fest 🎉</h3>
+                <p>Post upcoming workshops, fests, or seminars.</p>
+            </div>
+
+            <div class="card" onclick="window.location.href='notice.html'">
+                <span class="tag notice-t">Announcement</span>
+                <h3>Official Notice</h3>
+                <p>Share academic or administrative updates.</p>
+            </div>
+
+            <div class="card" onclick="window.location.href='complaint.html'">
+                <span class="tag complaint-t">Complaint</span>
+                <h3>Issue Report</h3>
+                <p>Report facilities, hygiene, or maintenance issues.</p>
+            </div>
+
+            <div class="card" onclick="window.location.href='emergency.html'">
+                <span class="tag emergency-t">Emergency</span>
+                <h3>Emergency Alert</h3>
+                <p>Urgent broadcast for safety or immediate action.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
