@@ -1,2 +1,2 @@
 # CampusConnect
-College communication and management platform for notices, complaints, event updates, and student interaction.
+College communication platform for managing notices, complaints, events, and student interactions.
